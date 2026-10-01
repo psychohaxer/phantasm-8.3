@@ -36,5 +36,6 @@ Jika kamu ingin membuat proyek baru (misalnya: `8003-toko-online`), ikuti langka
 
 5. **Jalankan!**
    ```bash
-   docker compose up -d --build
+   docker compose up -d
    ```
+

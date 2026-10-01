@@ -8,10 +8,13 @@ set -e
 # Membuat proyek baru dari template ke dalam folder projects/
 # ============================================================
 
-TEMPLATE_DIR="template"
-PROJECTS_DIR="projects"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+TEMPLATE_DIR="$SCRIPT_DIR/template"
+PROJECTS_DIR="$SCRIPT_DIR/projects"
+INFRA_PHP_DIR="$SCRIPT_DIR/infra/php-base"
+IMAGE_NAME="ghcr.io/psychohaxer/phantasm-php:8.3"
 
-# --- Validasi: Pastikan dijalankan dari root phantasm-8.3 ---
+# --- Validasi: Pastikan direktori template ada ---
 if [ ! -d "$TEMPLATE_DIR" ]; then
     echo -e "\033[1;31mError: Direktori '$TEMPLATE_DIR' tidak ditemukan!\033[0m"
     echo "Tolong jalankan script ini dari root direktori phantasm-8.3"
@@ -60,6 +63,27 @@ if [ -d "$DEST_DIR" ]; then
     exit 1
 fi
 
+# --- Cek ketersediaan base image terpusat ---
+if ! docker image inspect "$IMAGE_NAME" >/dev/null 2>&1; then
+    echo -e "\033[1;33m[!] Base image '$IMAGE_NAME' belum ada di Docker lokal.\033[0m"
+    echo -e "\033[1;34m    Mencoba menarik (pull) dari GitHub Container Registry...\033[0m"
+    if ! docker pull "$IMAGE_NAME" 2>/dev/null; then
+        echo -e "\033[1;33m    Image belum tersedia di registry atau offline. Membangun lokal dari $INFRA_PHP_DIR...\033[0m"
+        if [ -d "$INFRA_PHP_DIR" ]; then
+            docker build -t "$IMAGE_NAME" -t "local-laravel-php:8.3" "$INFRA_PHP_DIR"
+        else
+            echo -e "\033[1;31mError: Direktori $INFRA_PHP_DIR tidak ditemukan untuk membangun image!\033[0m"
+            exit 1
+        fi
+    fi
+fi
+
+# --- Pastikan network terpusat phantasm-net sudah ada ---
+if ! docker network inspect phantasm-net >/dev/null 2>&1; then
+    echo -e "\033[1;33m[!] Network Docker 'phantasm-net' belum ada. Membuat network...\033[0m"
+    docker network create phantasm-net
+fi
+
 # --- Step 1: Salin template ---
 echo -e "\033[1;34m[1/4] Menyalin template ke $DEST_DIR...\033[0m"
 cp -r "$TEMPLATE_DIR" "$DEST_DIR"
@@ -85,5 +109,5 @@ echo "Langkah selanjutnya:"
 echo "  1. cd $DEST_DIR"
 echo "  2. Letakkan source code aplikasimu di dalam folder src/"
 echo "  3. Sesuaikan file .env agar menggunakan DB_HOST=infra-mariadb"
-echo "  4. Jalankan: docker compose up -d --build"
+echo "  4. Jalankan: docker compose up -d"
 echo "  5. Buka web aplikasimu di http://localhost:$PORT"

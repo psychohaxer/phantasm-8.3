@@ -26,7 +26,7 @@ RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
 # Tambahkan konfigurasi batas upload hingga 100MB
 RUN echo -e "upload_max_filesize = 100M\npost_max_size = 100M\nvariables_order = EGPCS" > /usr/local/etc/php/conf.d/uploads.ini
 
-# Sinkronisasi user www-data dengan WSL secara dinamis
+# Sinkronisasi user www-data dengan host secara dinamis
 RUN usermod -u ${APP_UID} www-data && groupmod -g ${APP_GID} www-data
 
 # Dapatkan Composer

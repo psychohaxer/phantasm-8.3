@@ -1,11 +1,6 @@
 services:
   app:
-    build:
-      context: .
-      dockerfile: Dockerfile
-      args:
-        APP_UID: ${UID:-1000}
-        APP_GID: ${GID:-1000}
+    image: ghcr.io/psychohaxer/phantasm-php:8.3
     user: "${UID:-1000}:${GID:-1000}"
     container_name: boilerplate-app-dev
     restart: unless-stopped

@@ -12,8 +12,8 @@ This decentralized approach is designed specifically to solve:
 ## 🏗️ Repository Structure
 
 This repository is a **kit**. When you clone it, you will get:
-- `infra/` — The heart of Phantasm. Contains shared services (MariaDB, phpMyAdmin, Mosquitto MQTT).
-- `template/` — The base template for every new microservice application (Alpine Linux + Nginx + PHP 8.3 FPM).
+- `infra/` — The heart of Phantasm. Contains shared services (MariaDB, phpMyAdmin, Mosquitto MQTT) and centralized PHP base Dockerfile (`infra/php-base`).
+- `template/` — The base template for every new microservice application (Alpine Linux + Nginx + centralized PHP 8.3 FPM from `ghcr.io/psychohaxer/phantasm-php:8.3`).
 - `create-project.sh` — A magic script to automate the creation of new applications.
 
 ---
@@ -49,7 +49,7 @@ Command format: `./create-project.sh <AVAILABLE_PORT> <PROJECT_NAME>`
 ./create-project.sh 8008 online-store
 ```
 
-The script will automatically create a `./projects/8008-online-store` folder, rename the containers, and set the port to `8008`. It also checks if the port is already in use by another project.
+The script will automatically create a `./projects/8008-online-store` folder, rename the containers, ensure base images and networks exist, and set the port to `8008`. It also checks if the port is already in use by another project.
 
 ### Step 3: Running Your New Project
 Navigate to the newly created project folder, insert your code, and start it up!
@@ -61,8 +61,8 @@ cd projects/8008-online-store
 # Place your application source code inside the src/ folder
 git clone <your-app-repo> src/
 
-# Start the containers
-docker compose up -d --build
+# Start the containers (instant, no rebuild needed!)
+docker compose up -d
 ```
 
 ### Step 4: Database & MQTT Connections
@@ -92,8 +92,8 @@ Pendekatan desentralisasi ini dirancang khusus untuk memecahkan masalah:
 ## 🏗️ Struktur Repositori
 
 Repositori ini adalah sebuah **kit** (peralatan). Saat kamu meng-*clone* repositori ini, kamu akan mendapatkan:
-- `infra/` — Jantung dari Phantasm. Berisi layanan *shared* (MariaDB, phpMyAdmin, Mosquitto MQTT).
-- `template/` — Template/Cetakan dasar untuk setiap aplikasi *microservice* yang akan kamu buat (Alpine Linux + Nginx + PHP 8.3 FPM).
+- `infra/` — Jantung dari Phantasm. Berisi layanan *shared* (MariaDB, phpMyAdmin, Mosquitto MQTT) serta Dockerfile base PHP terpusat (`infra/php-base`).
+- `template/` — Template/Cetakan dasar untuk setiap aplikasi *microservice* yang akan kamu buat (Alpine Linux + Nginx + PHP 8.3 FPM terpusat dari `ghcr.io/psychohaxer/phantasm-php:8.3`).
 - `create-project.sh` — Skrip ajaib untuk mengotomatisasi pembuatan aplikasi baru.
 
 ---
@@ -129,7 +129,7 @@ Format perintah: `./create-project.sh <PORT_BEBAS> <NAMA_PROYEK>`
 ./create-project.sh 8008 toko-online
 ```
 
-*Script* di atas akan otomatis membuat folder `./projects/8008-toko-online`, me-rename nama *container*, dan mengatur *port* menjadi `8008`. Script ini juga akan memastikan port tersebut belum digunakan oleh proyek lain.
+*Script* di atas akan otomatis membuat folder `./projects/8008-toko-online`, me-rename nama *container*, memastikan base image dan network tersedia, dan mengatur *port* menjadi `8008`. Script ini juga akan memastikan port tersebut belum digunakan oleh proyek lain.
 
 ### Langkah 3: Menjalankan Proyek Barumu
 Pindah ke folder proyek yang baru saja dibuat oleh *script*, masukkan kodemu, dan nyalakan!
@@ -141,8 +141,8 @@ cd projects/8008-toko-online
 # Letakkan source code aplikasimu di dalam folder src/
 git clone <repo-aplikasimu> src/
 
-# Nyalakan kontainernya
-docker compose up -d --build
+# Nyalakan kontainernya (langsung jalan instan tanpa build ulang!)
+docker compose up -d
 ```
 
 ### Langkah 4: Sambungan Database & MQTT
