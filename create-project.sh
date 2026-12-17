@@ -111,3 +111,7 @@ echo "  2. Letakkan source code aplikasimu di dalam folder src/"
 echo "  3. Sesuaikan file .env agar menggunakan DB_HOST=infra-mariadb"
 echo "  4. Jalankan: docker compose up -d"
 echo "  5. Buka web aplikasimu di http://localhost:$PORT"
+if [[ "$PORT" =~ ^8[0-9]{3}$ ]]; then
+    FRONTEND_PORT="9${PORT:1}"
+    echo "  6. Jika memiliki Frontend/UI JS terpisah, gunakan port 9XXX: http://localhost:$FRONTEND_PORT"
+fi

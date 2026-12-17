@@ -65,6 +65,10 @@ git clone <your-app-repo> src/
 docker compose up -d
 ```
 
+> **Standard Port Convention**:
+> - **Backend / API (Nginx)**: Port `8XXX` (e.g. `8008`, `8505`)
+> - **Frontend / JS Interface (Next.js/React)**: Port `9XXX` (replace leading 8 with 9, e.g. `9008`, `9505`)
+
 ### Step 4: Database & MQTT Connections
 Inside your Laravel/App `.env` file, ensure you use the `infra` hostnames (not `127.0.0.1` or `localhost`):
 
@@ -144,6 +148,10 @@ git clone <repo-aplikasimu> src/
 # Nyalakan kontainernya (langsung jalan instan tanpa build ulang!)
 docker compose up -d
 ```
+
+> **Standar Konvensi Port**:
+> - **Backend / API (Nginx)**: Menggunakan port `8XXX` (contoh: `8008`, `8505`)
+> - **Frontend / UI JS (Next.js/React)**: Menggunakan port `9XXX` (ganti kepala 8 dengan 9, contoh: `9008`, `9505`)
 
 ### Langkah 4: Sambungan Database & MQTT
 Di dalam file `.env` Laravel/Aplikasi milikmu, pastikan kamu menggunakan *hostname* dari `infra` (bukan `127.0.0.1` atau `localhost`):
